@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEXY DUO — LAST DANCE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Avalon:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container fade-in">
+    <h1>SEXY DUO — LAST DANCE</h1>
+
+    <!-- Первый MP3 -->
+    <div class="block fade-in">
+      <h3 class="track-title">Откровение - STYLAH</h3>
+      <div class="player">
+        <button class="play-btn" data-audio="wtfashnya.mp3">▶</button>
+        <div class="volume-control">
+          <span class="volume-icon">🔊</span>
+          <input type="range" class="volume-slider" min="0" max="100" value="70" data-audio="wtfashnya.mp3">
+        </div>
+      </div>
+    </div>
+
+    <!-- Видео -->
+    <div class="block fade-in">
+      <div class="video-wrapper">
+        <video id="main-video" width="100%" preload="metadata" playsinline webkit-playsinline muted>
+          <source src="LAST DANCE 3.mp4" type="video/mp4" />
+        </video>
+        <button class="fullscreen-main-btn" id="fullscreen-main-btn">⛶</button>
+        
+        <!-- Контрольная панель видео -->
+        <div class="video-controls">
+          <div class="video-progress">
+            <input type="range" class="progress-slider" min="0" max="100" value="0" id="video-progress">
+          </div>
+          <div class="video-controls-row">
+            <button class="control-btn" id="video-toggle-small">▶</button>
+            <span class="time-display" id="time-display">0:00 / 0:00</span>
+            <button class="control-btn fullscreen-btn" id="fullscreen-btn">⛶</button>
+          </div>
+        </div>
+        
+        <div class="video-volume-control">
+          <span class="volume-icon">🔊</span>
+          <input type="range" class="volume-slider" min="0" max="100" value="70" id="video-volume">
+        </div>
+      </div>
+    </div>
+
+    <!-- Второй MP3 -->
+    <div class="block fade-in">
+      <h3 class="track-title">Откровение - L33ROY</h3>
+      <div class="player">
+        <button class="play-btn" data-audio="pilates.mp3">▶</button>
+        <div class="volume-control">
+          <span class="volume-icon">🔊</span>
+          <input type="range" class="volume-slider" min="0" max="100" value="70" data-audio="pilates.mp3">
+        </div>
+      </div>
+    </div>
+
+    <!-- Ссылка на архив -->
+    <div class="block fade-in">
+      <a href="SEXY DUO - LAST DANCE .zip" download class="download-btn">
+        Скачать Стеш
+      </a>
+    </div>
+  </div>
+
+  <!-- Ambient звук для основной страницы -->
+  <audio id="main-ambient-sound" preload="auto" loop>
+    <source src="ambient.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Проверяем, видел ли пользователь начальную страницу
+    if (!sessionStorage.getItem('hasSeenSplash')) {
+      window.location.href = 'index.html';
+    }
+
+    // Проверяем, есть ли уже ambient звук с предыдущей страницы
+    function initMainAmbient() {
+      const ambientSound = document.getElementById('main-ambient-sound');
+      
+      // Если ambient уже играет (перешли с предыдущей страницы), не запускаем заново
+      if (ambientSound && ambientSound.paused) {
+        ambientSound.volume = 0.3; // Тихий ambient
+        ambientSound.play().catch(e => console.log('Main ambient звук не воспроизведен:', e));
+      }
+    }
+
+    // Запускаем ambient после загрузки страницы только если он не играет
+    window.addEventListener('load', initMainAmbient);
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
